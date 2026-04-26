@@ -24,7 +24,6 @@ SET
     `speed_swim`              = 1,
     `speed_flight`            = 1,
     `detection_range`         = 15,
-    `scale`                   = 1,
     `rank`                    = 3,
     `dmgschool`               = 0,
     `DamageModifier`          = 35,
@@ -56,11 +55,9 @@ SET
     `RacialLeader`            = 0,
     `movementId`              = 0,
     `RegenHealth`             = 1,
-    `mechanic_immune_mask`    = 650854271,
-    `spell_school_immune_mask`= 0,
+    `CreatureImmunitiesId`      = 0,
     `flags_extra`             = 0,
-    `ScriptName`              = 'boss_thranok_the_unyielding',
-    `VerifiedBuild`           = 12340
+    `ScriptName`              = 'boss_thranok_the_unyielding'
 WHERE `entry` = 987400;
 
 UPDATE `creature_template`
@@ -84,7 +81,6 @@ SET
     `speed_swim`              = 1,
     `speed_flight`            = 1,
     `detection_range`         = 15,
-    `scale`                   = 1,
     `rank`                    = 3,
     `dmgschool`               = 0,
     `DamageModifier`          = 35,
@@ -116,11 +112,9 @@ SET
     `RacialLeader`            = 0,
     `movementId`              = 0,
     `RegenHealth`             = 1,
-    `mechanic_immune_mask`    = 650854271,
-    `spell_school_immune_mask`= 0,
+    `CreatureImmunitiesId`      = 0,
     `flags_extra`             = 0,
-    `ScriptName`              = 'boss_thalor_the_lifebinder',
-    `VerifiedBuild`           = 12340
+    `ScriptName`              = 'boss_thalor_the_lifebinder'
 WHERE `entry` = 987401;
 
 UPDATE `creature_template`
@@ -144,7 +138,6 @@ SET
     `speed_swim`              = 1,
     `speed_flight`            = 1,
     `detection_range`         = 20,
-    `scale`                   = 1,
     `rank`                    = 2,
     `dmgschool`               = 0,
     `DamageModifier`          = 13,
@@ -176,11 +169,9 @@ SET
     `RacialLeader`            = 0,
     `movementId`              = 0,
     `RegenHealth`             = 1,
-    `mechanic_immune_mask`    = 1015226896,
-    `spell_school_immune_mask`= 0,
+    `CreatureImmunitiesId`      = 0,
     `flags_extra`             = 0,
-    `ScriptName`              = '',
-    `VerifiedBuild`           = 12340
+    `ScriptName`              = ''
 WHERE `entry` = 987402;
 
 UPDATE `creature_template`
@@ -204,7 +195,6 @@ SET
     `speed_swim`              = 1,
     `speed_flight`            = 1,
     `detection_range`         = 20,
-    `scale`                   = 1,
     `rank`                    = 2,
     `dmgschool`               = 0,
     `DamageModifier`          = 13,
@@ -236,11 +226,9 @@ SET
     `RacialLeader`            = 0,
     `movementId`              = 0,
     `RegenHealth`             = 1,
-    `mechanic_immune_mask`    = 1015226896,
-    `spell_school_immune_mask`= 0,
+    `CreatureImmunitiesId`      = 0,
     `flags_extra`             = 0,
-    `ScriptName`              = '',
-    `VerifiedBuild`           = 12340
+    `ScriptName`              = ''
 WHERE `entry` = 987403;
 
 UPDATE `creature_template`
@@ -264,7 +252,6 @@ SET
     `speed_swim`              = 1,
     `speed_flight`            = 1,
     `detection_range`         = 20,
-    `scale`                   = 1,
     `rank`                    = 2,
     `dmgschool`               = 0,
     `DamageModifier`          = 13,
@@ -296,11 +283,9 @@ SET
     `RacialLeader`            = 0,
     `movementId`              = 0,
     `RegenHealth`             = 1,
-    `mechanic_immune_mask`    = 1015226896,
-    `spell_school_immune_mask`= 0,
+    `CreatureImmunitiesId`      = 0,
     `flags_extra`             = 0,
-    `ScriptName`              = '',
-    `VerifiedBuild`           = 12340
+    `ScriptName`              = ''
 WHERE `entry` = 987404;
 
 UPDATE `creature_template`
@@ -324,7 +309,6 @@ SET
     `speed_swim`              = 1,
     `speed_flight`            = 1,
     `detection_range`         = 20,
-    `scale`                   = 1,
     `rank`                    = 2,
     `dmgschool`               = 0,
     `DamageModifier`          = 13,
@@ -356,11 +340,9 @@ SET
     `RacialLeader`            = 0,
     `movementId`              = 0,
     `RegenHealth`             = 1,
-    `mechanic_immune_mask`    = 1015226896,
-    `spell_school_immune_mask`= 0,
+    `CreatureImmunitiesId`      = 0,
     `flags_extra`             = 0,
-    `ScriptName`              = '',
-    `VerifiedBuild`           = 12340
+    `ScriptName`              = ''
 WHERE `entry` = 987405;
 
 UPDATE `creature_template`
@@ -384,7 +366,6 @@ SET
     `speed_swim`              = 1,
     `speed_flight`            = 1,
     `detection_range`         = 20,
-    `scale`                   = 1,
     `rank`                    = 2,
     `dmgschool`               = 0,
     `DamageModifier`          = 13,
@@ -416,11 +397,9 @@ SET
     `RacialLeader`            = 0,
     `movementId`              = 0,
     `RegenHealth`             = 1,
-    `mechanic_immune_mask`    = 1015226896,
-    `spell_school_immune_mask`= 0,
+    `CreatureImmunitiesId`      = 0,
     `flags_extra`             = 0,
-    `ScriptName`              = '',
-    `VerifiedBuild`           = 12340
+    `ScriptName`              = ''
 WHERE `entry` = 987406;
 
 UPDATE `creature_template`
@@ -444,7 +423,6 @@ SET
     `speed_swim`              = 1,
     `speed_flight`            = 1,
     `detection_range`         = 20,
-    `scale`                   = 1,
     `rank`                    = 2,
     `dmgschool`               = 0,
     `DamageModifier`          = 13,
@@ -476,11 +454,9 @@ SET
     `RacialLeader`            = 0,
     `movementId`              = 0,
     `RegenHealth`             = 1,
-    `mechanic_immune_mask`    = 1015226896,
-    `spell_school_immune_mask`= 0,
+    `CreatureImmunitiesId`      = 0,
     `flags_extra`             = 0,
-    `ScriptName`              = '',
-    `VerifiedBuild`           = 12340
+    `ScriptName`              = ''
 WHERE `entry` = 987407;
 
 UPDATE `creature_template`
@@ -504,7 +480,6 @@ SET
     `speed_swim`              = 1,
     `speed_flight`            = 1,
     `detection_range`         = 15,
-    `scale`                   = 1,
     `rank`                    = 3,
     `dmgschool`               = 0,
     `DamageModifier`          = 35,
@@ -536,11 +511,9 @@ SET
     `RacialLeader`            = 0,
     `movementId`              = 0,
     `RegenHealth`             = 1,
-    `mechanic_immune_mask`    = 650854271,
-    `spell_school_immune_mask`= 0,
+    `CreatureImmunitiesId`      = 0,
     `flags_extra`             = 0,
-    `ScriptName`              = 'boss_voltrix_the_unbound',
-    `VerifiedBuild`           = 12340
+    `ScriptName`              = 'boss_voltrix_the_unbound'
 WHERE `entry` = 987408;
 
 UPDATE `creature_template`
@@ -564,7 +537,6 @@ SET
     `speed_swim`              = 1,
     `speed_flight`            = 1,
     `detection_range`         = 20,
-    `scale`                   = 1,
     `rank`                    = 2,
     `dmgschool`               = 0,
     `DamageModifier`          = 13,
@@ -596,11 +568,9 @@ SET
     `RacialLeader`            = 0,
     `movementId`              = 0,
     `RegenHealth`             = 1,
-    `mechanic_immune_mask`    = 1015226896,
-    `spell_school_immune_mask`= 0,
+    `CreatureImmunitiesId`      = 0,
     `flags_extra`             = 0,
-    `ScriptName`              = '',
-    `VerifiedBuild`           = 12340
+    `ScriptName`              = ''
 WHERE `entry` = 987409;
 
 UPDATE `creature_template`
@@ -624,7 +594,6 @@ SET
     `speed_swim`              = 1,
     `speed_flight`            = 1,
     `detection_range`         = 20,
-    `scale`                   = 1,
     `rank`                    = 2,
     `dmgschool`               = 0,
     `DamageModifier`          = 13,
@@ -656,11 +625,9 @@ SET
     `RacialLeader`            = 0,
     `movementId`              = 0,
     `RegenHealth`             = 1,
-    `mechanic_immune_mask`    = 1015226896,
-    `spell_school_immune_mask`= 0,
+    `CreatureImmunitiesId`      = 0,
     `flags_extra`             = 0,
-    `ScriptName`              = '',
-    `VerifiedBuild`           = 12340
+    `ScriptName`              = ''
 WHERE `entry` = 987410;
 
 UPDATE `creature_template`
@@ -684,7 +651,6 @@ SET
     `speed_swim`              = 1,
     `speed_flight`            = 1,
     `detection_range`         = 15,
-    `scale`                   = 1,
     `rank`                    = 3,
     `dmgschool`               = 0,
     `DamageModifier`          = 35,
@@ -716,11 +682,9 @@ SET
     `RacialLeader`            = 0,
     `movementId`              = 0,
     `RegenHealth`             = 1,
-    `mechanic_immune_mask`    = 650854271,
-    `spell_school_immune_mask`= 0,
+    `CreatureImmunitiesId`      = 0,
     `flags_extra`             = 0,
-    `ScriptName`              = 'boss_thalgron_the_earthshaker',
-    `VerifiedBuild`           = 12340
+    `ScriptName`              = 'boss_thalgron_the_earthshaker'
 WHERE `entry` = 987411;
 
 UPDATE `creature_template`
@@ -744,7 +708,6 @@ SET
     `speed_swim`              = 1,
     `speed_flight`            = 1,
     `detection_range`         = 20,
-    `scale`                   = 1,
     `rank`                    = 2,
     `dmgschool`               = 0,
     `DamageModifier`          = 4,
@@ -776,11 +739,9 @@ SET
     `RacialLeader`            = 0,
     `movementId`              = 0,
     `RegenHealth`             = 1,
-    `mechanic_immune_mask`    = 0,
-    `spell_school_immune_mask`= 0,
+    `CreatureImmunitiesId`      = 0,
     `flags_extra`             = 0,
-    `ScriptName`              = '',
-    `VerifiedBuild`           = 12340
+    `ScriptName`              = ''
 WHERE `entry` = 987412;
 
 UPDATE `creature_template`
@@ -804,7 +765,6 @@ SET
     `speed_swim`              = 1,
     `speed_flight`            = 1,
     `detection_range`         = 20,
-    `scale`                   = 1,
     `rank`                    = 2,
     `dmgschool`               = 0,
     `DamageModifier`          = 4,
@@ -836,11 +796,9 @@ SET
     `RacialLeader`            = 0,
     `movementId`              = 0,
     `RegenHealth`             = 1,
-    `mechanic_immune_mask`    = 0,
-    `spell_school_immune_mask`= 0,
+    `CreatureImmunitiesId`      = 0,
     `flags_extra`             = 0,
-    `ScriptName`              = '',
-    `VerifiedBuild`           = 12340
+    `ScriptName`              = ''
 WHERE `entry` = 987413;
 
 UPDATE `creature_template`
@@ -864,7 +822,6 @@ SET
     `speed_swim`              = 1,
     `speed_flight`            = 1,
     `detection_range`         = 20,
-    `scale`                   = 1,
     `rank`                    = 2,
     `dmgschool`               = 0,
     `DamageModifier`          = 4,
@@ -896,11 +853,9 @@ SET
     `RacialLeader`            = 0,
     `movementId`              = 0,
     `RegenHealth`             = 1,
-    `mechanic_immune_mask`    = 0,
-    `spell_school_immune_mask`= 0,
+    `CreatureImmunitiesId`      = 0,
     `flags_extra`             = 0,
-    `ScriptName`              = '',
-    `VerifiedBuild`           = 12340
+    `ScriptName`              = ''
 WHERE `entry` = 987414;
 
 UPDATE `creature_template`
@@ -924,7 +879,6 @@ SET
     `speed_swim`              = 1,
     `speed_flight`            = 1,
     `detection_range`         = 20,
-    `scale`                   = 1,
     `rank`                    = 2,
     `dmgschool`               = 0,
     `DamageModifier`          = 4,
@@ -956,11 +910,9 @@ SET
     `RacialLeader`            = 0,
     `movementId`              = 0,
     `RegenHealth`             = 1,
-    `mechanic_immune_mask`    = 0,
-    `spell_school_immune_mask`= 0,
+    `CreatureImmunitiesId`      = 0,
     `flags_extra`             = 0,
-    `ScriptName`              = '',
-    `VerifiedBuild`           = 12340
+    `ScriptName`              = ''
 WHERE `entry` = 987415;
 
 UPDATE `creature_template`
@@ -984,7 +936,6 @@ SET
     `speed_swim`              = 1,
     `speed_flight`            = 1,
     `detection_range`         = 20,
-    `scale`                   = 1,
     `rank`                    = 2,
     `dmgschool`               = 0,
     `DamageModifier`          = 4,
@@ -1016,11 +967,9 @@ SET
     `RacialLeader`            = 0,
     `movementId`              = 0,
     `RegenHealth`             = 1,
-    `mechanic_immune_mask`    = 8388624,
-    `spell_school_immune_mask`= 0,
+    `CreatureImmunitiesId`      = 0,
     `flags_extra`             = 0,
-    `ScriptName`              = '',
-    `VerifiedBuild`           = 12340
+    `ScriptName`              = ''
 WHERE `entry` = 987416;
 
 UPDATE `creature_template`
@@ -1044,7 +993,6 @@ SET
     `speed_swim`              = 1,
     `speed_flight`            = 1,
     `detection_range`         = 20,
-    `scale`                   = 1,
     `rank`                    = 2,
     `dmgschool`               = 0,
     `DamageModifier`          = 4,
@@ -1076,11 +1024,9 @@ SET
     `RacialLeader`            = 0,
     `movementId`              = 0,
     `RegenHealth`             = 1,
-    `mechanic_immune_mask`    = 8388624,
-    `spell_school_immune_mask`= 0,
+    `CreatureImmunitiesId`      = 0,
     `flags_extra`             = 0,
-    `ScriptName`              = '',
-    `VerifiedBuild`           = 12340
+    `ScriptName`              = ''
 WHERE `entry` = 987417;
 
 UPDATE `creature_template`
@@ -1104,7 +1050,6 @@ SET
     `speed_swim`              = 1,
     `speed_flight`            = 1,
     `detection_range`         = 20,
-    `scale`                   = 1,
     `rank`                    = 2,
     `dmgschool`               = 0,
     `DamageModifier`          = 4,
@@ -1136,11 +1081,9 @@ SET
     `RacialLeader`            = 0,
     `movementId`              = 0,
     `RegenHealth`             = 1,
-    `mechanic_immune_mask`    = 0,
-    `spell_school_immune_mask`= 0,
+    `CreatureImmunitiesId`      = 0,
     `flags_extra`             = 0,
-    `ScriptName`              = '',
-    `VerifiedBuild`           = 12340
+    `ScriptName`              = ''
 WHERE `entry` = 987418;
 
 UPDATE `creature_template`
@@ -1164,7 +1107,6 @@ SET
     `speed_swim`              = 1,
     `speed_flight`            = 1,
     `detection_range`         = 20,
-    `scale`                   = 1,
     `rank`                    = 2,
     `dmgschool`               = 0,
     `DamageModifier`          = 4,
@@ -1196,11 +1138,9 @@ SET
     `RacialLeader`            = 0,
     `movementId`              = 0,
     `RegenHealth`             = 1,
-    `mechanic_immune_mask`    = 0,
-    `spell_school_immune_mask`= 0,
+    `CreatureImmunitiesId`      = 0,
     `flags_extra`             = 0,
-    `ScriptName`              = '',
-    `VerifiedBuild`           = 12340
+    `ScriptName`              = ''
 WHERE `entry` = 987419;
 
 UPDATE `creature_template`
@@ -1224,7 +1164,6 @@ SET
     `speed_swim`              = 1,
     `speed_flight`            = 1,
     `detection_range`         = 20,
-    `scale`                   = 1,
     `rank`                    = 2,
     `dmgschool`               = 0,
     `DamageModifier`          = 4,
@@ -1256,11 +1195,9 @@ SET
     `RacialLeader`            = 0,
     `movementId`              = 0,
     `RegenHealth`             = 1,
-    `mechanic_immune_mask`    = 0,
-    `spell_school_immune_mask`= 0,
+    `CreatureImmunitiesId`      = 0,
     `flags_extra`             = 0,
-    `ScriptName`              = '',
-    `VerifiedBuild`           = 12340
+    `ScriptName`              = ''
 WHERE `entry` = 987420;
 
 UPDATE `creature_template`
@@ -1284,7 +1221,6 @@ SET
     `speed_swim`              = 1,
     `speed_flight`            = 1,
     `detection_range`         = 20,
-    `scale`                   = 1,
     `rank`                    = 2,
     `dmgschool`               = 0,
     `DamageModifier`          = 4,
@@ -1316,9 +1252,7 @@ SET
     `RacialLeader`            = 0,
     `movementId`              = 0,
     `RegenHealth`             = 1,
-    `mechanic_immune_mask`    = 0,
-    `spell_school_immune_mask`= 4,
+    `CreatureImmunitiesId`      = 0,
     `flags_extra`             = 0,
-    `ScriptName`              = '',
-    `VerifiedBuild`           = 12340
+    `ScriptName`              = ''
 WHERE `entry` = 987421;
