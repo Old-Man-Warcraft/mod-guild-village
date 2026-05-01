@@ -28,20 +28,21 @@ INSERT INTO `creature_template`
  `unit_flags`, `unit_flags2`, `dynamicflags`, `family`, `type`, `type_flags`, `lootid`, `pickpocketloot`, `skinloot`, `PetSpellDataId`, `VehicleId`,
  `mingold`, `maxgold`, `AIName`, `MovementType`, `HoverHeight`, `HealthModifier`, `ManaModifier`,
  `ArmorModifier`, `ExperienceModifier`, `RacialLeader`, `movementId`, `RegenHealth`, `CreatureImmunitiesId`,
- `flags_extra`, `ScriptName`)
+ `flags_extra`, `ScriptName`, `VerifiedBuild`)
 VALUES
 (987446, 0, 0, 0, 0, 0, 'Expedition Officer Lorien', 'Master of Expeditions', NULL, 0, 85, 85, 0, 35, 1,
  1, 1.14286, 1, 1, 20, 2, 0, 13, 500, 1000, 1, 1, 1, 0, 0, 0, 0, 7, 76, 0, 0, 0, 0, 0, 0, 0,
- '', 0, 1, 10, 1, 1, 1, 0, 0, 1, 0, 0, 'npc_gv_expeditions_missions'),
+ '', 0, 1, 10, 1, 1, 1, 0, 0, 1, 0, 0, 'npc_gv_expeditions_missions', 12340),
 (987447, 0, 0, 0, 0, 0, 'Hero Quartermaster Kaelor', 'Hero Management', NULL, 0, 85, 85, 0, 35, 1,
  1, 1.14286, 1, 1, 20, 2, 0, 13, 500, 1000, 1, 1, 1, 0, 0, 0, 0, 7, 76, 0, 0, 0, 0, 0, 0, 0,
- '', 0, 1, 10, 1, 1, 1, 0, 0, 1, 0, 0, 'npc_gv_expeditions')
+ '', 0, 1, 10, 1, 1, 1, 0, 0, 1, 0, 0, 'npc_gv_expeditions', 12340)
 ON DUPLICATE KEY UPDATE
  `name`        = VALUES(`name`),
  `subname`     = VALUES(`subname`),
  `faction`     = VALUES(`faction`),
  `npcflag`     = VALUES(`npcflag`),
- `ScriptName`  = VALUES(`ScriptName`);
+ `ScriptName`  = VALUES(`ScriptName`),
+ `VerifiedBuild` = VALUES(`VerifiedBuild`);
 
 -- -------------------------------------------------
 -- acore_world.creature_template_model
@@ -51,9 +52,10 @@ ON DUPLICATE KEY UPDATE
 INSERT INTO `creature_template_model`
     (`CreatureID`, `Idx`, `CreatureDisplayID`, `DisplayScale`, `Probability`, `VerifiedBuild`)
 VALUES
-    (987446, 0, 28189, 1, 1, NULL),
-    (987447, 0, 26067, 1, 1, NULL)
+    (987446, 0, 28189, 1, 1, 12340),
+    (987447, 0, 26067, 1, 1, 12340)
 ON DUPLICATE KEY UPDATE
     `CreatureDisplayID` = VALUES(`CreatureDisplayID`),
     `DisplayScale`      = VALUES(`DisplayScale`),
-    `Probability`       = VALUES(`Probability`);
+    `Probability`       = VALUES(`Probability`),
+    `VerifiedBuild`     = VALUES(`VerifiedBuild`);

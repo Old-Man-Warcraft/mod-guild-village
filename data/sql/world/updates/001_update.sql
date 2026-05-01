@@ -55,9 +55,11 @@ SET
     `RacialLeader`            = 0,
     `movementId`              = 0,
     `RegenHealth`             = 1,
-    `CreatureImmunitiesId`      = 0,
+    `CreatureImmunitiesId`    = 2243,
+
     `flags_extra`             = 0,
-    `ScriptName`              = 'boss_thranok_the_unyielding'
+    `ScriptName`              = 'boss_thranok_the_unyielding',
+    `VerifiedBuild`           = 12340
 WHERE `entry` = 987400;
 
 UPDATE `creature_template`
@@ -112,9 +114,11 @@ SET
     `RacialLeader`            = 0,
     `movementId`              = 0,
     `RegenHealth`             = 1,
-    `CreatureImmunitiesId`      = 0,
+    `CreatureImmunitiesId`    = 2243,
+
     `flags_extra`             = 0,
-    `ScriptName`              = 'boss_thalor_the_lifebinder'
+    `ScriptName`              = 'boss_thalor_the_lifebinder',
+    `VerifiedBuild`           = 12340
 WHERE `entry` = 987401;
 
 UPDATE `creature_template`
@@ -169,9 +173,11 @@ SET
     `RacialLeader`            = 0,
     `movementId`              = 0,
     `RegenHealth`             = 1,
-    `CreatureImmunitiesId`      = 0,
+    `CreatureImmunitiesId`    = 2262,
+
     `flags_extra`             = 0,
-    `ScriptName`              = ''
+    `ScriptName`              = '',
+    `VerifiedBuild`           = 12340
 WHERE `entry` = 987402;
 
 UPDATE `creature_template`
@@ -226,9 +232,11 @@ SET
     `RacialLeader`            = 0,
     `movementId`              = 0,
     `RegenHealth`             = 1,
-    `CreatureImmunitiesId`      = 0,
+    `CreatureImmunitiesId`    = 2262,
+
     `flags_extra`             = 0,
-    `ScriptName`              = ''
+    `ScriptName`              = '',
+    `VerifiedBuild`           = 12340
 WHERE `entry` = 987403;
 
 UPDATE `creature_template`
@@ -283,9 +291,11 @@ SET
     `RacialLeader`            = 0,
     `movementId`              = 0,
     `RegenHealth`             = 1,
-    `CreatureImmunitiesId`      = 0,
+    `CreatureImmunitiesId`    = 2262,
+
     `flags_extra`             = 0,
-    `ScriptName`              = ''
+    `ScriptName`              = '',
+    `VerifiedBuild`           = 12340
 WHERE `entry` = 987404;
 
 UPDATE `creature_template`
@@ -340,9 +350,11 @@ SET
     `RacialLeader`            = 0,
     `movementId`              = 0,
     `RegenHealth`             = 1,
-    `CreatureImmunitiesId`      = 0,
+    `CreatureImmunitiesId`    = 2262,
+
     `flags_extra`             = 0,
-    `ScriptName`              = ''
+    `ScriptName`              = '',
+    `VerifiedBuild`           = 12340
 WHERE `entry` = 987405;
 
 UPDATE `creature_template`
@@ -397,9 +409,11 @@ SET
     `RacialLeader`            = 0,
     `movementId`              = 0,
     `RegenHealth`             = 1,
-    `CreatureImmunitiesId`      = 0,
+    `CreatureImmunitiesId`    = 2262,
+
     `flags_extra`             = 0,
-    `ScriptName`              = ''
+    `ScriptName`              = '',
+    `VerifiedBuild`           = 12340
 WHERE `entry` = 987406;
 
 UPDATE `creature_template`
@@ -454,9 +468,11 @@ SET
     `RacialLeader`            = 0,
     `movementId`              = 0,
     `RegenHealth`             = 1,
-    `CreatureImmunitiesId`      = 0,
+    `CreatureImmunitiesId`    = 2262,
+
     `flags_extra`             = 0,
-    `ScriptName`              = ''
+    `ScriptName`              = '',
+    `VerifiedBuild`           = 12340
 WHERE `entry` = 987407;
 
 UPDATE `creature_template`
@@ -511,9 +527,11 @@ SET
     `RacialLeader`            = 0,
     `movementId`              = 0,
     `RegenHealth`             = 1,
-    `CreatureImmunitiesId`      = 0,
+    `CreatureImmunitiesId`    = 2243,
+
     `flags_extra`             = 0,
-    `ScriptName`              = 'boss_voltrix_the_unbound'
+    `ScriptName`              = 'boss_voltrix_the_unbound',
+    `VerifiedBuild`           = 12340
 WHERE `entry` = 987408;
 
 UPDATE `creature_template`
@@ -568,9 +586,11 @@ SET
     `RacialLeader`            = 0,
     `movementId`              = 0,
     `RegenHealth`             = 1,
-    `CreatureImmunitiesId`      = 0,
+    `CreatureImmunitiesId`    = 2262,
+
     `flags_extra`             = 0,
-    `ScriptName`              = ''
+    `ScriptName`              = '',
+    `VerifiedBuild`           = 12340
 WHERE `entry` = 987409;
 
 UPDATE `creature_template`
@@ -625,9 +645,11 @@ SET
     `RacialLeader`            = 0,
     `movementId`              = 0,
     `RegenHealth`             = 1,
-    `CreatureImmunitiesId`      = 0,
+    `CreatureImmunitiesId`    = 2262,
+
     `flags_extra`             = 0,
-    `ScriptName`              = ''
+    `ScriptName`              = '',
+    `VerifiedBuild`           = 12340
 WHERE `entry` = 987410;
 
 UPDATE `creature_template`
@@ -682,9 +704,11 @@ SET
     `RacialLeader`            = 0,
     `movementId`              = 0,
     `RegenHealth`             = 1,
-    `CreatureImmunitiesId`      = 0,
+    `CreatureImmunitiesId`    = 2243,
+
     `flags_extra`             = 0,
-    `ScriptName`              = 'boss_thalgron_the_earthshaker'
+    `ScriptName`              = 'boss_thalgron_the_earthshaker',
+    `VerifiedBuild`           = 12340
 WHERE `entry` = 987411;
 
 UPDATE `creature_template`
@@ -739,9 +763,11 @@ SET
     `RacialLeader`            = 0,
     `movementId`              = 0,
     `RegenHealth`             = 1,
-    `CreatureImmunitiesId`      = 0,
+    `CreatureImmunitiesId`    = 0,
+
     `flags_extra`             = 0,
-    `ScriptName`              = ''
+    `ScriptName`              = '',
+    `VerifiedBuild`           = 12340
 WHERE `entry` = 987412;
 
 UPDATE `creature_template`
@@ -796,9 +822,11 @@ SET
     `RacialLeader`            = 0,
     `movementId`              = 0,
     `RegenHealth`             = 1,
-    `CreatureImmunitiesId`      = 0,
+    `CreatureImmunitiesId`    = 0,
+
     `flags_extra`             = 0,
-    `ScriptName`              = ''
+    `ScriptName`              = '',
+    `VerifiedBuild`           = 12340
 WHERE `entry` = 987413;
 
 UPDATE `creature_template`
@@ -853,9 +881,11 @@ SET
     `RacialLeader`            = 0,
     `movementId`              = 0,
     `RegenHealth`             = 1,
-    `CreatureImmunitiesId`      = 0,
+    `CreatureImmunitiesId`    = 0,
+
     `flags_extra`             = 0,
-    `ScriptName`              = ''
+    `ScriptName`              = '',
+    `VerifiedBuild`           = 12340
 WHERE `entry` = 987414;
 
 UPDATE `creature_template`
@@ -910,9 +940,11 @@ SET
     `RacialLeader`            = 0,
     `movementId`              = 0,
     `RegenHealth`             = 1,
-    `CreatureImmunitiesId`      = 0,
+    `CreatureImmunitiesId`    = 0,
+
     `flags_extra`             = 0,
-    `ScriptName`              = ''
+    `ScriptName`              = '',
+    `VerifiedBuild`           = 12340
 WHERE `entry` = 987415;
 
 UPDATE `creature_template`
@@ -967,9 +999,11 @@ SET
     `RacialLeader`            = 0,
     `movementId`              = 0,
     `RegenHealth`             = 1,
-    `CreatureImmunitiesId`      = 0,
+    `CreatureImmunitiesId`    = 2035,
+
     `flags_extra`             = 0,
-    `ScriptName`              = ''
+    `ScriptName`              = '',
+    `VerifiedBuild`           = 12340
 WHERE `entry` = 987416;
 
 UPDATE `creature_template`
@@ -1024,9 +1058,11 @@ SET
     `RacialLeader`            = 0,
     `movementId`              = 0,
     `RegenHealth`             = 1,
-    `CreatureImmunitiesId`      = 0,
+    `CreatureImmunitiesId`    = 2035,
+
     `flags_extra`             = 0,
-    `ScriptName`              = ''
+    `ScriptName`              = '',
+    `VerifiedBuild`           = 12340
 WHERE `entry` = 987417;
 
 UPDATE `creature_template`
@@ -1081,9 +1117,11 @@ SET
     `RacialLeader`            = 0,
     `movementId`              = 0,
     `RegenHealth`             = 1,
-    `CreatureImmunitiesId`      = 0,
+    `CreatureImmunitiesId`    = 0,
+
     `flags_extra`             = 0,
-    `ScriptName`              = ''
+    `ScriptName`              = '',
+    `VerifiedBuild`           = 12340
 WHERE `entry` = 987418;
 
 UPDATE `creature_template`
@@ -1138,9 +1176,11 @@ SET
     `RacialLeader`            = 0,
     `movementId`              = 0,
     `RegenHealth`             = 1,
-    `CreatureImmunitiesId`      = 0,
+    `CreatureImmunitiesId`    = 0,
+
     `flags_extra`             = 0,
-    `ScriptName`              = ''
+    `ScriptName`              = '',
+    `VerifiedBuild`           = 12340
 WHERE `entry` = 987419;
 
 UPDATE `creature_template`
@@ -1195,9 +1235,11 @@ SET
     `RacialLeader`            = 0,
     `movementId`              = 0,
     `RegenHealth`             = 1,
-    `CreatureImmunitiesId`      = 0,
+    `CreatureImmunitiesId`    = 0,
+
     `flags_extra`             = 0,
-    `ScriptName`              = ''
+    `ScriptName`              = '',
+    `VerifiedBuild`           = 12340
 WHERE `entry` = 987420;
 
 UPDATE `creature_template`
@@ -1252,7 +1294,9 @@ SET
     `RacialLeader`            = 0,
     `movementId`              = 0,
     `RegenHealth`             = 1,
-    `CreatureImmunitiesId`      = 0,
+    `CreatureImmunitiesId`    = 2301,
+
     `flags_extra`             = 0,
-    `ScriptName`              = ''
+    `ScriptName`              = '',
+    `VerifiedBuild`           = 12340
 WHERE `entry` = 987421;

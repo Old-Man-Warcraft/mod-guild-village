@@ -21,11 +21,11 @@ INSERT INTO `creature_template` (
     `PetSpellDataId`, `VehicleId`, `mingold`, `maxgold`, `AIName`,
     `MovementType`, `HoverHeight`, `HealthModifier`, `ManaModifier`,
     `ArmorModifier`, `ExperienceModifier`, `RacialLeader`, `movementId`,
-    `RegenHealth`, `CreatureImmunitiesId`, `flags_extra`, `ScriptName`
+    `RegenHealth`, `CreatureImmunitiesId`,
+    `flags_extra`, `ScriptName`, `VerifiedBuild`
 ) VALUES
 (987448, 0, 0, 0, 0, 0, 'GV-Fabricator 01', '', NULL, 0, 85, 85, 0, 35, 1,
- 1, 1.14286, 1, 1, 20, 2, 0, 13, 500, 1000, 1, 1, 1, 0, 0, 0, 0, 7, 76, 0, 0, 0, 0, 0, 0, 0, '', 0, 1, 10, 1, 1, 1, 0, 0, 1, 0, 0,
- 'npc_gv_production')
+ 1, 1.14286, 1, 1, 20, 2, 0, 13, 500, 1000, 1, 1, 1, 0, 0, 0, 0, 7, 76, 0, 0, 0, 0, 0, 0, 0, '', 0, 1, 10, 1, 1, 1, 0, 0, 1, 0, 0, 'npc_gv_production', 12340)
 AS new
 ON DUPLICATE KEY UPDATE
   `difficulty_entry_1` = new.`difficulty_entry_1`,
@@ -80,7 +80,8 @@ ON DUPLICATE KEY UPDATE
   `RegenHealth`        = new.`RegenHealth`,
   `CreatureImmunitiesId` = new.`CreatureImmunitiesId`,
   `flags_extra`        = new.`flags_extra`,
-  `ScriptName`         = new.`ScriptName`;
+  `ScriptName`         = new.`ScriptName`,
+  `VerifiedBuild`      = new.`VerifiedBuild`;
 
 -- -----------------------------------
 -- creature_template_model (PK: CreatureID, Idx)
@@ -88,12 +89,13 @@ ON DUPLICATE KEY UPDATE
 INSERT INTO `creature_template_model` (
   `CreatureID`, `Idx`, `CreatureDisplayID`, `DisplayScale`, `Probability`, `VerifiedBuild`
 ) VALUES
-(987448, 0, 8369, 1, 1, NULL)
+(987448, 0, 8369, 1, 1, 12340)
 AS new
 ON DUPLICATE KEY UPDATE
   `CreatureDisplayID` = new.`CreatureDisplayID`,
   `DisplayScale`      = new.`DisplayScale`,
-  `Probability`       = new.`Probability`;
+  `Probability`       = new.`Probability`,
+  `VerifiedBuild`     = new.`VerifiedBuild`;
 
 -- -----------------------------------
 -- points_of_interest (PK: ID)

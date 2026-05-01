@@ -51,7 +51,8 @@ SET
   `RacialLeader`=0,
   `movementId`=0,
   `RegenHealth`=1,
-  `CreatureImmunitiesId`      = 0,
+  `CreatureImmunitiesId`=0,
   `flags_extra`=0,
-  `ScriptName`=''
+  `ScriptName`='',
+  `VerifiedBuild`=12340
 WHERE `entry`=28705;
