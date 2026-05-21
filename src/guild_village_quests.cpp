@@ -315,11 +315,10 @@ namespace GuildVillage
 				"                    AND g2.next_rotation_at > {} "
 				"                    AND cc2.quest_type = c.quest_type) "
 				"ORDER BY RAND() LIMIT 1",
-				Table("gv_quest_catalog"), Table("gv_upgrades"), Table("gv_guild_quests"), Table("gv_guild_quests"), Table("gv_quest_catalog"), Table("gv_guild_quests"), Table("gv_quest_catalog"), ResetName(rt),
-				guildId,                  // {}
-				guildId, (uint32)rt, now, // {}, {}, {}
-				guildId, (uint32)rt, now, // {}, {}, {}
-				guildId, (uint32)rt, now  // {}, {}, {}
+				Table("gv_quest_catalog"), ResetName(rt), Table("gv_upgrades"), guildId,
+				Table("gv_guild_quests"), guildId, (uint32)rt, now,
+				Table("gv_guild_quests"), Table("gv_quest_catalog"), guildId, (uint32)rt, now,
+				Table("gv_guild_quests"), Table("gv_quest_catalog"), guildId, (uint32)rt, now
 			))
 			{
 				Field* f = q->Fetch();

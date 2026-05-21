@@ -829,7 +829,7 @@ namespace
 				"                  WHERE ug.guildId={} "
 				"                    AND ug.expansion_key=c.required_expansion)) "
 				"ORDER BY RAND() LIMIT 1",
-                GuildVillage::Table("gv_quest_catalog"), GuildVillage::Table("gv_upgrades"), ResetName(rt), guildId))
+                GuildVillage::Table("gv_quest_catalog"), ResetName(rt), GuildVillage::Table("gv_upgrades"), guildId))
 		{
 			Field* f = q->Fetch();
 			uint32 qid  = f[0].Get<uint32>();
