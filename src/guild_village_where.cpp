@@ -19,7 +19,6 @@
 
 #include <string>
 #include <unordered_map>
-#include <unordered_set>
 #include <vector>
 #include <optional>
 #include <algorithm>
@@ -50,6 +49,21 @@ namespace GuildVillage
     // ---------- Katalog položek ----------
     enum class Cat : uint8 { Trainers=1, Professions, Vendor, Portal, Objects, Others };
 
+    static char const* CatToString(Cat cat)
+    {
+        switch (cat)
+        {
+            case Cat::Trainers:    return "trainers";
+            case Cat::Professions: return "professions";
+            case Cat::Vendor:      return "vendor";
+            case Cat::Portal:      return "portal";
+            case Cat::Objects:     return "objects";
+            case Cat::Others:      return "others";
+        }
+
+        return "";
+    }
+
     struct CatalogRow
     {
         uint32 id;
@@ -61,23 +75,25 @@ namespace GuildVillage
         uint8  sort=0;
     };
 
-    static std::vector<CatalogRow> LoadCatalog(Cat cat)
+    static std::vector<CatalogRow> LoadWhereCategoryRows(uint32 guildId, Cat cat, uint8 factionFilter)
     {
         std::vector<CatalogRow> out;
-        char const* catName = "";
-        switch (cat)
-        {
-            case Cat::Trainers:    catName = "trainers"; break;
-            case Cat::Professions: catName = "professions"; break;
-            case Cat::Vendor:      catName = "vendor"; break;
-            case Cat::Portal:      catName = "portal"; break;
-            case Cat::Objects:     catName = "objects"; break;
-            case Cat::Others:      catName = "others"; break;
-        }
+        char const* catName = CatToString(cat);
+        if (!catName || !*catName)
+            return out;
 
         if (QueryResult r = WorldDatabase.Query(
-            "SELECT id, expansion_key, label_cs, label_en, cost_material1, cost_material2, cost_material3, cost_material4, sort_order "
-            "FROM {} WHERE category='{}' ORDER BY sort_order, id", Table("gv_upgrade_catalog"), catName))
+            "SELECT c.id, c.expansion_key, c.label_cs, c.label_en, c.sort_order "
+            "FROM {} c "
+            "INNER JOIN {} u ON u.guildId={} AND u.expansion_key=c.expansion_key "
+            "WHERE c.category='{}' "
+            "AND EXISTS ("
+                "SELECT 1 FROM {} p "
+                "WHERE p.expansion_key=c.expansion_key AND (p.faction={} OR p.faction=0)"
+            ") "
+            "ORDER BY c.sort_order, c.id",
+            Table("gv_upgrade_catalog"), Table("gv_upgrades"), guildId,
+            catName, Table("gv_upgrade_poi"), (uint32)factionFilter))
         {
             do
             {
@@ -87,17 +103,26 @@ namespace GuildVillage
                 c.key       = f[1].Get<std::string>();
                 c.label_cs  = f[2].Get<std::string>();
                 c.label_en  = f[3].Get<std::string>();
-                c.cost_mat1  = f[4].Get<uint32>();
-                c.cost_mat2  = f[5].Get<uint32>();
-                c.cost_mat3  = f[6].Get<uint32>();
-                c.cost_mat4 = f[7].Get<uint32>();
-                c.sort      = f[8].Get<uint8>();
+                c.sort      = f[4].Get<uint8>();
                 c.cat       = cat;
                 out.push_back(std::move(c));
             }
             while (r->NextRow());
         }
         return out;
+    }
+
+    static bool HasAnyPurchasedKey(uint32 guildId)
+    {
+        return WorldDatabase.Query(
+            "SELECT 1 FROM {} WHERE guildId={} LIMIT 1", Table("gv_upgrades"), guildId) != nullptr;
+    }
+
+    static bool HasPurchasedKey(uint32 guildId, std::string const& key)
+    {
+        return WorldDatabase.Query(
+            "SELECT 1 FROM {} WHERE guildId={} AND expansion_key='{}' LIMIT 1",
+            Table("gv_upgrades"), guildId, key) != nullptr;
     }
 
     // ---------- Pomocné: převod category string -> Cat ----------
@@ -182,19 +207,6 @@ namespace GuildVillage
         return std::nullopt;
     }
 
-    // ---------- Zakoupené klíče pro guildu ----------
-    static std::unordered_set<std::string> LoadPurchasedKeys(uint32 guildId)
-    {
-        std::unordered_set<std::string> out;
-        if (QueryResult r = WorldDatabase.Query(
-            "SELECT expansion_key FROM {} WHERE guildId={}", Table("gv_upgrades"), guildId))
-        {
-            do { out.insert(r->Fetch()[0].Get<std::string>()); }
-            while (r->NextRow());
-        }
-        return out;
-    }
-
     // ---------- „Kde se nachází?“ UI ----------
     enum GossipAction : uint32
     {
@@ -236,29 +248,19 @@ namespace GuildVillage
         Guild* g = player->GetGuild();
         if (!g) { SendGossipMenuFor(player, 1, creature->GetGUID()); return; }
 
-        auto purchased = LoadPurchasedKeys(g->GetId());
-        if (purchased.empty())
+        if (!HasAnyPurchasedKey(g->GetId()))
         {
             ChatHandler(player->GetSession()).SendSysMessage(T("Zatím nic zakoupeno.", "Nothing purchased yet."));
             ShowWhereRoot(player, creature);
             return;
         }
 
-        auto all = LoadCatalog(cat);
-        // Build gossip in one pass: avoid a second vector of CatalogRow (and realloc moves of
-        // many std::strings) — that path showed up under SIGSEGV in memcpy during vector growth.
-        // GossipMenu::AddMenuItem ASSERTs when size > GOSSIP_MAX_MENU_ITEMS (32) before an add;
-        // the next slot is only safe if we leave room for the Back button (max 32 rows + Back = 33).
+        auto all = LoadWhereCategoryRows(g->GetId(), cat, factionFilter);
+
         std::size_t shownCount = 0;
         bool truncated = false;
         for (auto const& c : all)
         {
-            if (purchased.find(c.key) == purchased.end())
-                continue;
-
-            if (!LoadPoi(c.key, factionFilter).has_value())
-                continue;
-
             if (shownCount >= GOSSIP_MAX_MENU_ITEMS)
             {
                 truncated = true;
@@ -358,8 +360,7 @@ namespace GuildVillage
                 CatalogRow const& c = *rowOpt;
 
                 // Musí být zakoupeno (ochrana proti “starému” / ručně poslanému actionu)
-                auto purchased = LoadPurchasedKeys(g2->GetId());
-                if (purchased.find(c.key) == purchased.end())
+                if (!HasPurchasedKey(g2->GetId(), c.key))
                 {
                     ChatHandler(player->GetSession()).SendSysMessage(
                         T("Tato položka není zakoupena.", "This item is not purchased."));

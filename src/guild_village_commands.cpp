@@ -20,7 +20,9 @@
 #include <cstdio>
 #include <string>
 #include <algorithm>
+#include <map>
 #include <optional>
+#include <utility>
 #include <vector>
 #include <cctype>
 #include <ctime>
@@ -87,21 +89,67 @@ namespace
         return (LangOpt() == Lang::EN) ? b.name_en : b.name_cs;
     }
 
+    // --- startup caches to avoid runtime WorldDatabase.Query() calls during command handling.
+    // Remote MySQL errors (deadlock 1213, lost connection) trigger Acore::Abort() in
+    // _HandleMySQLErrno, so all static world data is fetched once at startup.
+
+    // guildId -> phase
+    static std::map<uint32, uint32> g_guildPhaseCache;
+    // (id1, phaseMask) -> creature guid
+    static std::map<std::pair<uint32, uint32>, uint32> g_bossGuidCache;
+
+    static void LoadBossStatusCaches()
+    {
+        g_guildPhaseCache.clear();
+        if (QueryResult r = WorldDatabase.Query(
+            "SELECT guild, phase FROM {}", GuildVillage::Table("gv_guild")))
+        {
+            do {
+                Field* f = r->Fetch();
+                g_guildPhaseCache[f[0].Get<uint32>()] = f[1].Get<uint32>();
+            } while (r->NextRow());
+        }
+
+        g_bossGuidCache.clear();
+        // Build comma-separated boss id list from kBosses
+        std::string bossIds;
+        for (std::size_t i = 0; i < std::size(kBosses); ++i)
+        {
+            if (i) bossIds += ",";
+            bossIds += std::to_string(kBosses[i].id1);
+        }
+        if (!bossIds.empty())
+        {
+            if (QueryResult r = WorldDatabase.Query(
+                "SELECT id, phaseMask, guid FROM creature WHERE id IN ({}) AND map={}",
+                bossIds, DefMap()))
+            {
+                do {
+                    Field* f = r->Fetch();
+                    g_bossGuidCache[{f[0].Get<uint32>(), f[1].Get<uint32>()}] = f[2].Get<uint32>();
+                } while (r->NextRow());
+            }
+        }
+
+        LOG_INFO("modules", "GV: BossStatusCaches loaded: {} guild phases, {} boss GUIDs",
+            static_cast<uint32>(g_guildPhaseCache.size()),
+            static_cast<uint32>(g_bossGuidCache.size()));
+    }
+
     // --- zjištění přesné phase (jedno číslo) pro hráčovu guildu
     static std::optional<uint32> GetGuildPhase(uint32 guildId)
     {
-        if (QueryResult r = WorldDatabase.Query(
-            "SELECT phase FROM {} WHERE guild={}", GuildVillage::Table("gv_guild"), guildId))
-            return (*r)[0].Get<uint32>();
+        auto it = g_guildPhaseCache.find(guildId);
+        if (it != g_guildPhaseCache.end())
+            return it->second;
         return std::nullopt;
     }
 
     static std::optional<uint32> FindBossGuid(uint32 id1, uint32 phaseMask)
     {
-        if (QueryResult r = WorldDatabase.Query(
-            "SELECT guid FROM creature WHERE id1={} AND map={} AND phaseMask={} LIMIT 1",
-            id1, DefMap(), phaseMask))
-            return (*r)[0].Get<uint32>();
+        auto it = g_bossGuidCache.find({id1, phaseMask});
+        if (it != g_bossGuidCache.end())
+            return it->second;
         return std::nullopt;
     }
 
@@ -1610,6 +1658,20 @@ Alias: |cff00ff00.v aoeloot|r)");
     }
 
 
+    // WorldScript to populate caches at startup and on .reload config.
+    // Avoids runtime WorldDatabase.Query() calls from the command handler,
+    // which crash via Acore::Abort() when the remote MySQL server returns an error.
+    class GuildVillageCommandCacheLoader : public WorldScript
+    {
+    public:
+        GuildVillageCommandCacheLoader() : WorldScript("GuildVillageCommandCacheLoader") { }
+
+        void OnAfterConfigLoad(bool /*reload*/) override
+        {
+            LoadBossStatusCaches();
+        }
+    };
+
     class GuildVillageCommandScript : public CommandScript
     {
     public:
@@ -1634,6 +1696,7 @@ Alias: |cff00ff00.v aoeloot|r)");
 // --- na úplném konci guild_village_commands.cpp ---
 void RegisterGuildVillageCommands()
 {
+    new GuildVillageCommandCacheLoader();
     new GuildVillageCommandScript();
     new guild_village_PlayerPhase();
 }

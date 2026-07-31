@@ -10,6 +10,7 @@
 #include "StringFormat.h"
 #include "Log.h"
 #include "GameTime.h"
+#include "Server/WorldSessionMgr.h"
 
 #if __has_include("../../mod-playerbots/src/Script/Playerbots.h")
 #include "../../mod-playerbots/src/Script/Playerbots.h"
@@ -149,6 +150,9 @@ namespace GuildVillage
         float returnY = 0.0f;
         float returnZ = 0.0f;
         float returnO = 0.0f;
+
+        // Pending farm kick state (deferred to main thread to avoid worker thread DB queries)
+        bool hasPendingFarmKick = false;
     };
 
     struct VillageFarmDest
@@ -159,6 +163,24 @@ namespace GuildVillage
         float z = 0.0f;
         float o = 0.0f;
     };
+
+    // Global queue for farm kick processing on main thread
+    static std::set<ObjectGuid> g_pendingFarmKicks;
+
+    // Cache of farm spawn positions per phaseMask, loaded once at startup.
+    // Avoids runtime WorldDatabase.Query() calls during gameplay, which can
+    // crash via Acore::Abort() when the remote MySQL server returns an error
+    // (e.g. deadlock 1213, lost connection, etc.).
+    static std::map<uint32, std::vector<VillageFarmDest>> g_farmDestCache;
+
+    static void QueueFarmKickForMainThread(ObjectGuid playerGuid)
+    {
+        g_pendingFarmKicks.insert(playerGuid);
+    }
+
+    // Forward declaration for use in WorldScript
+    static void ProcessPendingFarmKicks();
+    static void LoadFarmDestinationCache();
 
     // Má hráč guildu, která má záznam v customs.gv_guild?
     static bool HasGuildVillage(Player* p)
@@ -344,6 +366,49 @@ namespace GuildVillage
         return false;
     }
 
+    // Keep playerbots on the lighter village wildlife/resource packs.
+    // The 987402-987410 set contains the stronger elite camp mobs and is
+    // too punishing for solo village visits.
+    static char const* k_farmEntriesSql =
+        "987412,987413,987414,987415,987416,987418,987419,987420,987421";
+
+    static void LoadFarmDestinationCache()
+    {
+        g_farmDestCache.clear();
+
+        QueryResult res = WorldDatabase.Query(
+            "SELECT id, position_x, position_y, position_z, orientation, phaseMask "
+            "FROM creature WHERE map={} AND id IN ({})",
+            DefMap(), k_farmEntriesSql);
+
+        if (!res)
+        {
+            LOG_WARN("modules", "GV: LoadFarmDestinationCache: no farm creature rows found for map {}", DefMap());
+            return;
+        }
+
+        uint32 total = 0;
+        do
+        {
+            Field* fields = res->Fetch();
+            uint32 phaseMask = fields[5].Get<uint32>();
+            if (!phaseMask)
+                continue;
+
+            VillageFarmDest d;
+            d.entry = fields[0].Get<uint32>();
+            d.x     = fields[1].Get<float>();
+            d.y     = fields[2].Get<float>();
+            d.z     = fields[3].Get<float>();
+            d.o     = fields[4].Get<float>();
+            g_farmDestCache[phaseMask].push_back(d);
+            ++total;
+        } while (res->NextRow());
+
+        LOG_INFO("modules", "GV: Loaded {} farm destinations across {} phase(s)",
+            total, static_cast<uint32>(g_farmDestCache.size()));
+    }
+
     static bool LoadRandomVillageFarmDestination(
         Player* player, VillageFarmDest& dest)
     {
@@ -352,34 +417,47 @@ namespace GuildVillage
 
         uint32 phaseMask = player->GetPhaseMask();
         if (!IsUsableVillagePhaseMask(phaseMask))
-            phaseMask = LoadGuildVillagePhase(player);
-
-        if (!IsUsableVillagePhaseMask(phaseMask))
             return false;
 
-        // Keep playerbots on the lighter village wildlife/resource packs.
-        // The 987402-987410 set contains the stronger elite camp mobs and is
-        // too punishing for solo village visits.
-        static char const* farmEntriesSql =
-            "987412,987413,987414,987415,987416,987418,987419,987420,"
-            "987421";
+        auto it = g_farmDestCache.find(phaseMask);
+        if (it == g_farmDestCache.end() || it->second.empty())
+            return false;
 
-        if (QueryResult res = WorldDatabase.Query(
-            "SELECT id1, position_x, position_y, position_z, orientation "
-            "FROM creature WHERE map={} AND phaseMask={} AND id1 IN ({}) "
-            "ORDER BY RAND() LIMIT 1",
-            DefMap(), phaseMask, farmEntriesSql))
+        dest = it->second[urand(0, static_cast<uint32>(it->second.size()) - 1)];
+        return true;
+    }
+
+    static void TriggerVillageRpg(Player* player);
+
+    static void ProcessFarmKickWithDest(
+        Player* player, BotVillageVisitData* state, VillageFarmDest const& dest)
+    {
+        if (!player || !state)
+            return;
+
+        PlayerbotAI* botAI = GET_PLAYERBOT_AI(player);
+        if (!botAI || !IsInVillageMap(player) || IsBotVillageBlocked(player))
+            return;
+
+        if (dest.entry == 0)
+            return; // No valid destination found
+
+        if (!player->TeleportTo(DefMap(), dest.x, dest.y, dest.z, dest.o))
+            return;
+
+        // Note: Do NOT call DoSpecificAction here during OnPlayerAfterUpdate
+        // It can trigger spell evaluation with nullptr Spell pointers, causing crashes
+        // The bot will naturally resume its AI on the next update cycle
+        TriggerVillageRpg(player);
+
+        if (BotVillageDebug())
         {
-            Field* fields = res->Fetch();
-            dest.entry = fields[0].Get<uint32>();
-            dest.x = fields[1].Get<float>();
-            dest.y = fields[2].Get<float>();
-            dest.z = fields[3].Get<float>();
-            dest.o = fields[4].Get<float>();
-            return true;
+            LOG_INFO(
+                "modules",
+                "GV: Playerbot {} farm kick -> mob {} at map {} ({}, {}, {})",
+                player->GetName(), dest.entry, DefMap(), dest.x, dest.y,
+                dest.z);
         }
-
-        return false;
     }
 
 #if GV_HAS_PLAYERBOTS
@@ -387,8 +465,6 @@ namespace GuildVillage
     {
         return player && GET_PLAYERBOT_AI(player);
     }
-
-    static void TriggerVillageRpg(Player* player);
 
     static void LogBotVillageEvent(
         Player* player, char const* action, time_t when)
@@ -425,24 +501,9 @@ namespace GuildVillage
         if (!botAI || !IsInVillageMap(player) || IsBotVillageBlocked(player))
             return;
 
-        VillageFarmDest dest;
-        if (!LoadRandomVillageFarmDestination(player, dest))
-            return;
-
-        if (!player->TeleportTo(DefMap(), dest.x, dest.y, dest.z, dest.o))
-            return;
-
-        botAI->DoSpecificAction("attack anything", Event(), true);
-        TriggerVillageRpg(player);
-
-        if (BotVillageDebug())
-        {
-            LOG_INFO(
-                "modules",
-                "GV: Playerbot {} farm kick -> mob {} at map {} ({}, {}, {})",
-                player->GetName(), dest.entry, DefMap(), dest.x, dest.y,
-                dest.z);
-        }
+        // Queue for processing on main thread (will be handled by WorldScript::OnUpdate)
+        QueueFarmKickForMainThread(player->GetGUID());
+        state->hasPendingFarmKick = true;
     }
 
     static void TriggerVillageRpg(Player* player)
@@ -616,10 +677,75 @@ namespace GuildVillage
 #endif
         }
     };
+
+    // World script to process pending farm kicks on main thread (OnUpdate)
+    // This runs on the main thread, making it safe for synchronous DB queries
+    class guild_village_FarmKickMainProcessor : public WorldScript
+    {
+    public:
+        guild_village_FarmKickMainProcessor() : WorldScript("guild_village_FarmKickMainProcessor") { }
+
+        void OnAfterConfigLoad(bool /*reload*/) override
+        {
+            // Populate the farm destination cache from the DB once at startup
+            // (and on .reload config). This removes all runtime DB queries from
+            // the hot farm-kick path, making it safe even with a remote MySQL
+            // server that may return transient errors.
+            if (BotVillageRoutingEnabled())
+                LoadFarmDestinationCache();
+        }
+
+        void OnUpdate(uint32 /*diff*/) override
+        {
+            if (!GV_HAS_PLAYERBOTS || !BotVillageRoutingEnabled())
+                return;
+
+            // Process all queued farm kicks on main thread
+            ProcessPendingFarmKicks();
+        }
+    };
+
+    // Declare ProcessPendingFarmKicks function after helper functions are defined
+    static void ProcessPendingFarmKicks()
+    {
+        std::set<ObjectGuid> toProcess = std::move(g_pendingFarmKicks);
+        g_pendingFarmKicks.clear();
+
+        for (ObjectGuid const& playerGuid : toProcess)
+        {
+            Player* player = ObjectAccessor::FindPlayer(playerGuid);
+            if (!player || IsGMBypass(player))
+                continue;
+
+            BotVillageVisitData* state = player->CustomData.GetDefault<BotVillageVisitData>(
+                "gv_bot_village");
+
+            if (!state)
+                continue;
+
+            PlayerbotAI* botAI = GET_PLAYERBOT_AI(player);
+            if (!botAI)
+                continue;
+
+            if (!IsInVillageMap(player) || IsBotVillageBlocked(player))
+                continue;
+
+            // Now it's safe to query the database (on main thread)
+            VillageFarmDest dest;
+            if (LoadRandomVillageFarmDestination(player, dest))
+            {
+                ProcessFarmKickWithDest(player, state, dest);
+            }
+
+            state->hasPendingFarmKick = false;
+        }
+    }
+
 } // namespace GuildVillage
 
 // ------- Registrace pro loader.cpp -------
 void RegisterGuildVillageBot()
 {
     new GuildVillage::guild_village_BotGuard();
+    new GuildVillage::guild_village_FarmKickMainProcessor();
 }
