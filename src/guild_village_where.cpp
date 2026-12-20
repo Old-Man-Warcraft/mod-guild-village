@@ -24,7 +24,8 @@
 #include <algorithm>
 #include <cctype>
 
-namespace GuildVillage
+// The upgrade vendor has a different CatalogRow layout and different gossip actions.
+namespace GuildVillage::Directions
 {
     // ---------- Lokalizace ----------
     enum class Lang { CS, EN };
@@ -257,11 +258,13 @@ namespace GuildVillage
 
         auto all = LoadWhereCategoryRows(g->GetId(), cat, factionFilter);
 
+        // The Back button occupies the final gossip slot.
+        constexpr std::size_t MaxDirections = GOSSIP_MAX_MENU_ITEMS - 1;
         std::size_t shownCount = 0;
         bool truncated = false;
         for (auto const& c : all)
         {
-            if (shownCount >= GOSSIP_MAX_MENU_ITEMS)
+            if (shownCount >= MaxDirections)
             {
                 truncated = true;
                 break;
@@ -400,10 +403,10 @@ namespace GuildVillage
             return true;
         }
     };
-} // namespace GuildVillage
+} // namespace GuildVillage::Directions
 
 // ---------- Registrace ----------
 void RegisterGuildVillageWhere()
 {
-    new GuildVillage::npc_gv_where();
+    new GuildVillage::Directions::npc_gv_where();
 }
